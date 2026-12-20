@@ -13,7 +13,8 @@ export default defineConfig({
     reuseExistingServer: true,
   },
   projects: [
-    { name: "chromium", use: devices["Desktop Chrome"] },
+    // The full browser, not the headless shell, so the 3D scenes get real graphics
+    { name: "chromium", use: { ...devices["Desktop Chrome"], channel: "chromium" } },
     { name: "firefox", use: devices["Desktop Firefox"] },
     { name: "webkit", use: devices["Desktop Safari"] },
   ],

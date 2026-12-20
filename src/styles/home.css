@@ -128,6 +128,12 @@
 }
 .n-canvas {
   opacity: 0;
+  pointer-events: none;
+}
+.n-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .n-lights {
   height: auto;
@@ -671,9 +677,8 @@
   :root {
     --vh: 100svh;
   }
-  :root .n-hero,
-  :root .n-hero .n-stage {
-    height: var(--vh);
+  :root .n-hero {
+    height: calc(var(--vh) * 3.2);
   }
   :root .n-topfog {
     display: block;
@@ -777,6 +782,11 @@
     height: 100dvh;
     position: sticky;
     top: 0;
+  }
+  /* No 3D: a still needs no long scroll */
+  :root .n-hero[data-flat],
+  :root .n-hero[data-flat] .n-stage {
+    height: var(--vh);
   }
   :root .n-work {
     height: calc(var(--vh) * 7.6);
