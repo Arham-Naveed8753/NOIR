@@ -232,6 +232,8 @@ export function createHero(canvas: HTMLCanvasElement) {
   return {
     size,
     draw,
+    /** Prepare the shaders in the background, so the first drawing doesn't block the page. */
+    compile: () => renderer.compileAsync(scene, camera),
     /** Draw again even if nothing changed, e.g. after the browser restores the context. */
     reset: () => (drawn = ""),
     dispose() {

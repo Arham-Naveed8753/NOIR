@@ -189,11 +189,7 @@ export function CaseStudies() {
                   transition={{ duration: 0.9, ease: EASE_OUT }}
                 >
                   {/* Links nowhere until projects get their own pages */}
-                  <a
-                    className="cs-link"
-                    href="#top"
-                    aria-label={`${project.title}, ${labelOf[project.category]}`}
-                  >
+                  <a className="cs-link" href="#top">
                     <m.div className="cs-media" data-reveal="" variants={picture} {...blinds}>
                       <Image
                         src={project.image}
@@ -208,7 +204,9 @@ export function CaseStudies() {
                       </span>
                     </m.div>
                     <m.div className="cs-meta" data-reveal="" variants={caption} {...blinds}>
-                      <span className="cs-num">{two(projects.indexOf(project) + 1)}</span>
+                      <span className="cs-num" aria-hidden="true">
+                        {two(projects.indexOf(project) + 1)}
+                      </span>
                       <h2 className="cs-title">{project.title}</h2>
                       <span className="cs-tags">
                         {`${labelOf[project.category]} · ${project.note}`}

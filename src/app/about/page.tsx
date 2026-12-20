@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { BrandBar } from "@/components/about/BrandBar";
 import { CountUp } from "@/components/about/CountUp";
 import { Founders } from "@/components/about/Founders";
@@ -8,13 +7,15 @@ import { RevealWords } from "@/components/motion/RevealWords";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { numbers } from "@/content/about";
+import { pageMetadata } from "@/lib/seo";
 import "@/styles/about.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About us",
   description:
     "NOIR® is a creative studio of designers, directors and developers. We start with the lights off, then switch on only what matters.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

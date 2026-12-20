@@ -181,7 +181,7 @@
 .ct-hint {
   margin: 6px 0 0;
   font-size: 14px;
-  color: #6f6f6f;
+  color: #858585;
 }
 .ct-hint:empty {
   display: none;
@@ -364,7 +364,7 @@
 .ct-small {
   margin: 0;
   font-size: 14px;
-  color: #6a6a6a;
+  color: #858585;
 }
 /* send button: dim until the essentials are in, then it glows; hover fills from the chip */
 .ct-send {
@@ -448,6 +448,9 @@
 .ct-send:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+.ct-send[aria-disabled="true"] {
+  cursor: progress;
 }
 /* sending: blinds close over the letter, then open on the thank-you */
 .ct-blind {
@@ -535,7 +538,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6a6a6a;
+  color: #858585;
 }
 .ct-v {
   margin: 0 0 20px;

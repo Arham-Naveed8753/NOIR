@@ -124,3 +124,25 @@
     clip-path: none !important;
   }
 }
+
+/* 404 */
+.pg-lost {
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+.pg-lostlinks {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+@media (min-width: 1024px) {
+  /* Beside the lede */
+  .pg-lostlinks {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}

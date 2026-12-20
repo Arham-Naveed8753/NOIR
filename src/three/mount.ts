@@ -1,6 +1,7 @@
 import { gsap } from "@/lib/gsap";
 
 interface Scene3d {
+  compile(): Promise<unknown>;
   reset(): void;
   dispose(): void;
 }
@@ -45,6 +46,9 @@ function timed(canvas: HTMLCanvasElement, draw: () => void) {
   return performance.now() - start;
 }
 
+/** Let the page respond to input between heavy steps. */
+const breathe = () => new Promise((resolve) => setTimeout(resolve));
+
 const whenIdle = (run: () => void) => {
   if (!("requestIdleCallback" in window)) {
     const id = setTimeout(run, 200);
@@ -80,25 +84,41 @@ export function mountScene<T extends Scene3d>(options: MountOptions<T>) {
 
   const start = async () => {
     if (ended) return;
+    let built: T | null = null;
     try {
       if (!canDraw()) throw new Error("No hardware WebGL");
       const create = await load();
       if (ended) return;
       holder.append(canvas);
-      const built = create(canvas);
-      scene = built;
+      const made = create(canvas);
+      built = made;
+      await breathe();
       const draw = () => {
-        built.reset();
-        paint(built);
+        made.reset();
+        paint(made);
       };
-      timed(canvas, draw); // the first one also compiles it, so scrolling to it doesn't stutter
-      // Some devices hide that they render in software, so measure. A second try rules out a hiccup
-      if (Math.min(timed(canvas, draw), timed(canvas, draw)) > TOO_SLOW)
-        throw new Error("Too slow");
+      await made.compile();
+      if (ended) {
+        made.dispose();
+        return;
+      }
+      // Some devices hide that they render in software, so measure. The first drawing also uploads everything,
+      // so it doesn't count, and two more rule out a hiccup
+      const times: number[] = [];
+      for (let i = 0; i < 3; i++) {
+        times.push(timed(canvas, draw));
+        await breathe();
+        if (ended) {
+          made.dispose();
+          return;
+        }
+      }
+      if (Math.min(times[1], times[2]) > TOO_SLOW) throw new Error("Too slow");
+      scene = made;
       gsap.to(holder, { opacity: 1, duration: 0.5, ease: "none" });
       onReady?.();
     } catch {
-      scene?.dispose();
+      built?.dispose();
       scene = null;
       canvas.remove();
       if (!ended) onFail?.();

@@ -2,9 +2,17 @@
 
 import { useReducedMotion } from "motion/react";
 import { type FormEvent, useLayoutEffect, useRef, useState } from "react";
+import { sendEnquiry } from "@/app/contact/actions";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ArrowRight } from "@/components/ui/icons";
-import { budgetOptions, serviceOptions, startOptions } from "@/content/contact";
+import {
+  budgetOptions,
+  MAX_MESSAGE,
+  MAX_NAME,
+  serviceOptions,
+  startOptions,
+} from "@/content/contact";
+import { site } from "@/content/site";
 import { cx } from "@/lib/cx";
 import { Chips, Question } from "./fields";
 import { FormBlinds, type BlindsState } from "./FormBlinds";
@@ -37,10 +45,12 @@ export function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
   const rows = useRef<HTMLDivElement>(null);
   const railFill = useRef<HTMLSpanElement>(null);
+  const trap = useRef<HTMLInputElement>(null);
   const [answers, setAnswers] = useState<Answers>(EMPTY);
   const [active, setActive] = useState<string | null>(null);
   const [bad, setBad] = useState<Field[]>([]);
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [blinds, setBlinds] = useState<BlindsState>("away");
   const reduced = useReducedMotion();
@@ -50,6 +60,7 @@ export function ContactForm() {
   const ready = REQUIRED.every(({ field }) => done.includes(field));
 
   const answer = <F extends Field>(field: F, value: Answers[F]) => {
+    if (sending) return;
     const next = { ...answers, [field]: value };
     setAnswers(next);
     setBad((list) => list.filter((f) => f !== field));
@@ -67,23 +78,39 @@ export function ContactForm() {
     railFill.current.style.transform = `scaleY(${Math.min(1, fill).toFixed(3)})`;
   }, [lastDone, sent]);
 
-  const onSubmit = (e: FormEvent) => {
+  const ask = (fields: Field[], message: string) => {
+    setBad(fields);
+    setError(message);
+    form.current
+      ?.querySelector<HTMLElement>(`[data-row="${fields[0]}"] :is(input, textarea, button)`)
+      ?.focus();
+  };
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (blinds === "closing") return;
+    if (sending || blinds === "closing") return;
     const missing = REQUIRED.filter(({ field }) => !done.includes(field));
-    setBad(missing.map(({ field }) => field));
     if (missing.length) {
-      setError(`Almost there. We just need ${listWords(missing.map((m) => m.ask))}.`);
-      form.current
-        ?.querySelector<HTMLElement>(
-          `[data-row="${missing[0].field}"] :is(input, textarea, button)`,
-        )
-        ?.focus();
+      ask(
+        missing.map(({ field }) => field),
+        `Almost there. We just need ${listWords(missing.map((m) => m.ask))}.`,
+      );
       return;
     }
+    setBad([]);
     setError("");
+    setSending(true);
+    const result = await sendEnquiry({ ...answers, website: trap.current?.value ?? "" }).catch(
+      () => ({ ok: false, reason: "failed" }) as const, // offline, or the server is down
+    );
+    setSending(false);
+    if (!result.ok) {
+      if (result.reason === "email")
+        ask(["email"], "That email doesn't look right. Mind checking it?");
+      else setError(`That didn't go through. Please try again, or write to ${site.email}.`);
+      return;
+    }
     setActive(null);
-    // TODO(phase 5): deliver the message here. Nothing is sent anywhere yet.
     if (reduced) setSent(true);
     else setBlinds("closing");
   };
@@ -132,6 +159,8 @@ export function ContactForm() {
       ref={form}
       className={cx("ct-form", ready && "is-ready-send", active && "has-active", sent && "is-sent")}
       noValidate
+      method="post" // keeps answers out of the address bar if it is sent before scripts load
+      aria-busy={sending}
       onSubmit={onSubmit}
       onFocus={(e) => setActive(e.target.closest<HTMLElement>("[data-row]")?.dataset.row ?? null)}
       onBlur={(e) => {
@@ -165,6 +194,7 @@ export function ContactForm() {
               type="text"
               placeholder="Your name"
               autoComplete="name"
+              maxLength={MAX_NAME}
               onChange={(e) => answer("name", e.target.value)}
             />
             <span className="ct-line" aria-hidden="true" />
@@ -229,6 +259,7 @@ export function ContactForm() {
               className="ct-area"
               name="msg"
               rows={3}
+              maxLength={MAX_MESSAGE}
               placeholder="Tell us a little about it"
               aria-labelledby="q-msg"
               aria-describedby="h-msg"
@@ -240,13 +271,24 @@ export function ContactForm() {
         </Question>
       </div>
 
+      {/* Bait for bots; people never see or reach it */}
+      <div hidden>
+        <input
+          ref={trap}
+          name="website"
+          aria-label="Leave this empty"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <p className="ct-error" id="contact-error" role="alert">
         {error}
       </p>
       <div className="ct-submitrow">
-        <button type="submit" className="ct-send">
+        <button type="submit" className="ct-send" aria-disabled={sending}>
           <span className="ct-sendfill" aria-hidden="true" />
-          <span>Switch it on</span>
+          <span>{sending ? "Sending" : "Switch it on"}</span>
           <span className="ct-sendchip" aria-hidden="true">
             <ArrowRight />
           </span>

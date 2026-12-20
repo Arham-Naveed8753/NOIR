@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { PageHead } from "@/components/layout/PageHead";
 import { Reveal } from "@/components/motion/Reveal";
 import { EdgeLitCard } from "@/components/services/EdgeLitCard";
@@ -6,13 +5,15 @@ import { ServiceChips } from "@/components/services/ServiceChips";
 import { ServiceReel } from "@/components/services/ServiceReel";
 import { Button } from "@/components/ui/Button";
 import { engagements } from "@/content/services";
+import { pageMetadata } from "@/lib/seo";
 import "@/styles/services.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Services",
   description:
     "Brand identity, digital and web, film and motion, campaigns, packaging, editorial and print.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

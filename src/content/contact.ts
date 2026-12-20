@@ -14,3 +14,7 @@ export const startOptions = [
   "In a month or two",
   "Later this year",
 ] as const;
+
+/** Longest answers the form accepts, in characters. */
+export const MAX_NAME = 100;
+export const MAX_MESSAGE = 5000;

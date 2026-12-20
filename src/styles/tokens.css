@@ -1,3 +1,27 @@
+/* Stands in for Anybody while it loads. Sized to match the headings' usual width, so lines break in the same
+   places and nothing moves when the real font arrives: "wdth" 140 here, 120 on phones */
+@font-face {
+  font-family: "Display Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold");
+  size-adjust: 143%;
+  ascent-override: 55.6%;
+  descent-override: 16.8%;
+  line-gap-override: 0%;
+}
+@media (max-width: 767px) {
+  @font-face {
+    font-family: "Display Fallback";
+    src:
+      local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"),
+      local("Liberation Sans Bold");
+    size-adjust: 123%;
+    ascent-override: 64.6%;
+    descent-override: 19.5%;
+    line-gap-override: 0%;
+  }
+}
+
 /* NOIR® tokens, compiled from tokens.json */
 :root,
 [data-theme="dark"] {
@@ -116,7 +140,8 @@
   --time-scene: 1200ms;
   --ease-slat: cubic-bezier(0.7, 0, 0.15, 1);
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --font-display: var(--font-anybody), "Arial Black", "Helvetica Neue", sans-serif;
+  --font-display:
+    var(--font-anybody), "Display Fallback", "Arial Black", "Helvetica Neue", sans-serif;
   --font-sans: var(--font-inter), system-ui, "Helvetica Neue", Arial, sans-serif;
 }
 .scene {

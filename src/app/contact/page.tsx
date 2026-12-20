@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { PageHead } from "@/components/layout/PageHead";
@@ -6,12 +5,14 @@ import { StudioClock } from "@/components/layout/StudioClock";
 import { Reveal } from "@/components/motion/Reveal";
 import { SocialLink } from "@/components/ui/SocialLink";
 import { site, socials } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 import "@/styles/contact.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact us",
   description: "Start a project with NOIR®. Five quick questions, and a reply in two working days.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

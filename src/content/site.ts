@@ -8,6 +8,7 @@ export interface SiteLink {
 
 export const site = {
   name: "NOIR®",
+  title: "NOIR® | Creative studio",
   description:
     "NOIR® is a creative studio. We find the one idea worth seeing, and light it properly.",
   email: "[hello@yourdomain]",
