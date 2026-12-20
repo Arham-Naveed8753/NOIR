@@ -1,13 +1,55 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/layout/PageHead";
+import { BrandBar } from "@/components/about/BrandBar";
+import { Founders } from "@/components/about/Founders";
+import { HowWeWork } from "@/components/about/HowWeWork";
+import { RevealWords } from "@/components/motion/RevealWords";
+import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { numbers } from "@/content/about";
+import "@/styles/about.css";
 
-export const metadata: Metadata = { title: "About us" };
+export const metadata: Metadata = {
+  title: "About us",
+  description:
+    "NOIR® is a creative studio of designers, directors and developers. We start with the lights off, then switch on only what matters.",
+};
 
 export default function AboutPage() {
   return (
-    <PageHead eyebrow="About us" title="A studio that works in the dark." highlight="DARK.">
-      NOIR® is a creative studio of designers, directors and developers. We start every project with
-      the lights off, then switch on only what matters.
-    </PageHead>
+    <>
+      <section className="ab-head" aria-label="About us">
+        <div className="n-wrap ab-headin">
+          <Eyebrow>About us</Eyebrow>
+          <h1 className="ab-h1" aria-label="A studio that works in the dark.">
+            <RevealWords words="A STUDIO THAT WORKS IN THE DARK." highlight="DARK." />
+          </h1>
+          <p className="ab-lede">
+            NOIR® is a creative studio of designers, directors and developers. We start every
+            project with the lights off, then switch on only what matters.
+          </p>
+        </div>
+      </section>
+      <section aria-label="The studio in numbers">
+        <div className="n-wrap ab-numsin">
+          {numbers.map((number) => (
+            <div key={number.label} className="ab-num">
+              <span className="ab-numv">{number.value}</span>
+              <span className="ab-numl">{number.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <Founders />
+      <BrandBar />
+      <HowWeWork />
+      <section className="ab-cta" aria-label="Start a project">
+        <div className="n-wrap ab-ctain">
+          <h2 className="ab-h2 ab-ctat">Your name on the bar next?</h2>
+          <Button variant="primary" href="/contact">
+            Start a project
+          </Button>
+        </div>
+      </section>
+    </>
   );
 }

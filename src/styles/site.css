@@ -37,25 +37,6 @@ a:hover {
   padding-left: var(--space-40);
   padding-right: var(--space-40);
 }
-.n-footlink,
-.n-footlink:link,
-.n-footlink:visited {
-  color: inherit;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  font-size: 16px;
-}
-.n-footlink:hover {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.n-footlink:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
 .n-rv {
   display: inline-block;
   overflow: hidden;

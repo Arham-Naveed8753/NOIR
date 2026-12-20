@@ -1,10 +1,22 @@
-import { PageHead } from "@/components/layout/PageHead";
-import { site } from "@/content/site";
+import { ComeIn } from "@/components/home/ComeIn";
+import { Doorway } from "@/components/home/Doorway";
+import { Hero } from "@/components/home/Hero";
+import { Reel } from "@/components/home/Reel";
+import { Statement } from "@/components/home/Statement";
+import { WhatWeDo } from "@/components/home/WhatWeDo";
+import { Work } from "@/components/home/Work";
+import "@/styles/home.css";
 
 export default function HomePage() {
   return (
-    <PageHead eyebrow="Creative studio" title="We choose what to light">
-      {site.description}
-    </PageHead>
+    <>
+      <Hero />
+      <Statement />
+      <Reel />
+      <Work />
+      <WhatWeDo />
+      <Doorway />
+      <ComeIn />
+    </>
   );
 }

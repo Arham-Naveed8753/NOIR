@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/layout/PageHead";
+import { CaseStudies } from "@/components/case-studies/CaseStudies";
+import "@/styles/case-studies.css";
 
-export const metadata: Metadata = { title: "Case studies" };
+export const metadata: Metadata = {
+  title: "Case studies",
+  description: "Identity, digital, campaign and film projects by NOIR®.",
+};
 
 export default function CaseStudiesPage() {
-  return (
-    <PageHead eyebrow="Case studies" title="All work">
-      Twelve projects under one roof. Pick a kind of work and we&apos;ll switch the rest off.
-    </PageHead>
-  );
+  return <CaseStudies />;
 }
