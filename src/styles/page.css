@@ -114,3 +114,13 @@
     padding: 96px 0;
   }
 }
+
+/* Entrances start hidden in the markup. Show everything when motion is off or scripts can't run */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  [data-reveal],
+  .n-rv > span {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

@@ -126,6 +126,8 @@
   color: #fff;
 }
 .cs-sw[aria-pressed="true"] {
+  /* Below its neighbours, so the highlight passes behind their labels */
+  z-index: 0;
   color: #000;
 }
 .cs-sw:focus-visible {
@@ -186,7 +188,6 @@
 }
 .cs-card {
   grid-column: span var(--sp, 4);
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 .cs-card[hidden] {
@@ -374,6 +375,11 @@
   transform: translate(-50%, -50%) scale(0.9);
 }
 @media (hover: hover) and (pointer: fine) {
+  @media (scripting: enabled) {
+    .cs-table .cs-link {
+      cursor: none;
+    }
+  }
   .cs-go {
     display: none;
   }
@@ -382,13 +388,6 @@
   .cs-cursor {
     display: none;
   }
-}
-
-/* Switching off: blinds close slat by slat; switching on: they open */
-
-/* Page entrance */
-.cs-root .cs-h1in {
-  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
 }
 
 @media (max-width: 1023px) {
@@ -448,12 +447,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cs-card,
   .cs-media img,
   .cs-slats,
-  .cs-go,
-  .cs-glide,
-  .cs-h1in {
+  .cs-go {
     transition: none !important;
     animation: none !important;
   }

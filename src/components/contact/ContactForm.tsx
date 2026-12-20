@@ -1,11 +1,13 @@
 "use client";
 
+import { useReducedMotion } from "motion/react";
 import { type FormEvent, useLayoutEffect, useRef, useState } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ArrowRight } from "@/components/ui/icons";
 import { budgetOptions, serviceOptions, startOptions } from "@/content/contact";
 import { cx } from "@/lib/cx";
 import { Chips, Question } from "./fields";
+import { FormBlinds, type BlindsState } from "./FormBlinds";
 
 const EMPTY = { name: "", service: [] as string[], budget: "", when: "", email: "", msg: "" };
 type Answers = typeof EMPTY;
@@ -40,6 +42,8 @@ export function ContactForm() {
   const [bad, setBad] = useState<Field[]>([]);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [blinds, setBlinds] = useState<BlindsState>("away");
+  const reduced = useReducedMotion();
 
   const done = QUESTIONS.filter((field) => isDone(answers, field));
   const filled = done.filter((field) => field !== "msg").length;
@@ -65,6 +69,7 @@ export function ContactForm() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
+    if (blinds === "closing") return;
     const missing = REQUIRED.filter(({ field }) => !done.includes(field));
     setBad(missing.map(({ field }) => field));
     if (missing.length) {
@@ -79,12 +84,22 @@ export function ContactForm() {
     setError("");
     setActive(null);
     // TODO(phase 5): deliver the message here. Nothing is sent anywhere yet.
+    if (reduced) setSent(true);
+    else setBlinds("closing");
+  };
+
+  // The blinds have closed over the letter: swap in the thank-you and open them again
+  const onClosed = () => {
     setSent(true);
+    setBlinds("opening");
+    const top = form.current?.getBoundingClientRect().top ?? 0;
+    if (top < 80) window.scrollTo({ top: window.scrollY + top - 120, behavior: "smooth" });
   };
 
   const again = () => {
     setAnswers(EMPTY);
     setSent(false);
+    setBlinds("away");
   };
 
   const question = (field: Field) => ({
@@ -240,6 +255,7 @@ export function ContactForm() {
       </div>
 
       {sent && <Done answers={answers} onAgain={again} />}
+      <FormBlinds state={blinds} onClosed={onClosed} />
     </form>
   );
 }

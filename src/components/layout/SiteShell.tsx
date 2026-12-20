@@ -1,9 +1,27 @@
 "use client";
 
 import { AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { NavBar } from "@/components/ui/NavBar";
 import { Menu } from "./Menu";
+
+interface NavLook {
+  theme: "dark" | "light" | "neon";
+  solid: boolean;
+}
+
+const NavLookContext = createContext<(look: NavLook | null) => void>(() => {});
+
+/** For pages that colour the header themselves. Set null to hand it back. */
+export const useNavLook = () => useContext(NavLookContext);
 
 /** Header, full-screen menu and page content. While the menu is open the page behind it is inert. */
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -11,6 +29,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const [look, setLook] = useState<NavLook | null>(null);
+  const solid = look ? look.solid : scrolled;
 
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 40));
@@ -35,8 +56,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <div className="n-root" data-theme="dark" id="top">
         <div
           className="n-navwrap"
-          data-theme="dark"
-          data-solid={scrolled && !menuOpen ? "" : undefined}
+          data-theme={menuOpen ? "dark" : (look?.theme ?? "dark")}
+          data-solid={solid && !menuOpen ? "" : undefined}
         >
           <NavBar
             menuOpen={menuOpen}
@@ -45,7 +66,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
             onMenu={() => setMenuOpen((open) => !open)}
           />
         </div>
-        <div inert={menuOpen}>{children}</div>
+        <div inert={menuOpen}>
+          <NavLookContext value={setLook}>{children}</NavLookContext>
+        </div>
       </div>
       <AnimatePresence>
         {menuOpen && <Menu id={menuId} onClose={() => setMenuOpen(false)} />}

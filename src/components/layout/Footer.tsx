@@ -1,9 +1,13 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUp, ArrowUpRight } from "@/components/ui/icons";
 import { SocialLink } from "@/components/ui/SocialLink";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { legal, pages, site, socials } from "@/content/site";
 import { StudioClock } from "./StudioClock";
+
+/** Place in the entrance the footer has on the home page. */
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function Footer() {
   const [emailUser, emailDomain] = site.email.split("@");
@@ -11,7 +15,7 @@ export function Footer() {
     <footer className="n-footer" data-theme="dark" style={{ background: "#000", color: "#fff" }}>
       <div className="n-wrap n-fwrap">
         <div className="n-ftop">
-          <div className="n-fcta">
+          <div className="n-fcta n-capfade">
             <p className="n-feyebrow">Got an idea worth lighting?</p>
             <Link className="n-fmail" href={site.emailHref}>
               <span>
@@ -23,7 +27,7 @@ export function Footer() {
               </span>
             </Link>
           </div>
-          <nav className="n-fcol" aria-label="Footer pages">
+          <nav className="n-fcol n-capfade" style={order(1)} aria-label="Footer pages">
             <p className="n-fhead">Explore</p>
             <ul className="n-fpages">
               {pages.map((page, i) => (
@@ -39,7 +43,7 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <div className="n-fcol">
+          <div className="n-fcol n-capfade" style={order(2)}>
             <p className="n-fhead">Follow</p>
             <ul className="n-fsocials">
               {socials.map((social) => (
@@ -49,7 +53,7 @@ export function Footer() {
               ))}
             </ul>
           </div>
-          <div className="n-fcol">
+          <div className="n-fcol n-capfade" style={order(3)}>
             <p className="n-fhead">Studio</p>
             <p className="n-fstudio">
               {site.address[0]}

@@ -1,10 +1,15 @@
 "use client";
 
+import { domMax, LazyMotion, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import Image from "next/image";
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { categories, type CategoryId, projects } from "@/content/projects";
+import { EASE_OUT } from "@/lib/motion";
+import { caption, CLOSING, picture } from "./motion";
+import { ProjectTable } from "./ProjectTable";
 
 type Filter = "all" | CategoryId;
 
@@ -45,20 +50,67 @@ function rhythm(index: number, total: number) {
   return { span, height };
 }
 
+const matching = (filter: Filter) =>
+  projects.filter((p) => filter === "all" || p.category === filter);
+
 const two = (n: number) => String(n).padStart(2, "0");
 
 export function CaseStudies() {
   const [filter, setFilter] = useState<Filter>("all");
   const title = filters.find((f) => f.id === filter)?.label;
-  const shown = projects.filter((p) => filter === "all" || p.category === filter);
+  // The projects on the table. After a click they lag behind `filter` while the blinds close over the ones leaving.
+  const [lit, setLit] = useState<Filter>("all");
+  // False until the first click: the page's own entrance differs from a filter change
+  const [switched, setSwitched] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const reduced = useReducedMotion();
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const shown = matching(lit);
+  const staying = new Set(matching(filter));
+  const leaving = shown.filter((p) => !staying.has(p));
+
+  const pick = (next: Filter, e: MouseEvent<HTMLButtonElement>) => {
+    if (next === filter) return;
+    setFilter(next);
+    setSwitched(true);
+    clearTimeout(timer.current);
+    const keep = new Set(matching(next));
+    if (reduced || shown.every((p) => keep.has(p))) setLit(next);
+    else timer.current = setTimeout(() => setLit(next), CLOSING * 1000);
+
+    // On narrow screens the switches scroll sideways: bring the chosen one to the middle
+    const button = e.currentTarget;
+    const bar = button.parentElement;
+    if (bar && bar.scrollWidth > bar.clientWidth) {
+      bar.scrollTo({
+        left: button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2,
+        behavior: reduced ? "auto" : "smooth",
+      });
+    }
+  };
 
   return (
-    <>
+    // Layout animations need the full feature set
+    <LazyMotion features={domMax} strict>
       <section className="cs-head" aria-label="Case studies">
         <div className="n-wrap cs-headin">
           <Eyebrow>Case studies</Eyebrow>
           <h1 className="cs-h1">
-            <span className="cs-h1in">{title}</span>
+            <m.span
+              key={title}
+              className="cs-h1in"
+              data-reveal=""
+              initial={switched ? { y: "100%", skewY: 6, opacity: 0 } : { y: "100%" }}
+              animate={{ y: "0%", skewY: 0, opacity: 1 }}
+              transition={{
+                duration: switched ? 0.85 : 1.1,
+                delay: switched ? 0 : 0.1,
+                ease: EASE_OUT,
+              }}
+            >
+              {title}
+            </m.span>
           </h1>
           <div className="cs-intro">
             <p className="cs-lede">
@@ -77,38 +129,64 @@ export function CaseStudies() {
         </div>
       </section>
 
-      <div className="cs-barwrap">
+      {/* layoutRoot: the bar is sticky, so the highlight is measured against it and not the page */}
+      <m.div className="cs-barwrap" layoutRoot>
         <div className="n-wrap">
-          <div className="cs-filter" role="group" aria-label="Filter projects by category">
+          <m.div
+            className="cs-filter"
+            role="group"
+            aria-label="Filter projects by category"
+            layoutScroll
+          >
             {filters.map(({ id, label, count }) => (
               <button
                 key={id}
                 type="button"
                 className="cs-sw"
                 aria-pressed={filter === id}
-                onClick={() => setFilter(id)}
+                onClick={(e) => pick(id, e)}
               >
-                {filter === id && <span className="cs-glide" aria-hidden="true" />}
+                {filter === id && (
+                  <m.span
+                    className="cs-glide"
+                    layoutId="cs-glide"
+                    style={{ borderRadius: 999 }}
+                    transition={{ duration: 0.6, ease: EASE_OUT }}
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="cs-lamp" aria-hidden="true" />
                 <span>{label}</span>
                 <span className="cs-count">{two(count)}</span>
               </button>
             ))}
-          </div>
+          </m.div>
         </div>
-      </div>
+      </m.div>
 
-      <section className="cs-table" aria-label="Projects">
+      <ProjectTable>
         <div className="n-wrap">
           <div className="cs-grid">
             {shown.map((project, i) => {
               const { span, height } = rhythm(i, shown.length);
+              const out = leaving.indexOf(project);
+              const delay = out < 0 ? i * 0.055 : out * 0.04;
+              const blinds = {
+                custom: delay,
+                initial: switched ? "shut" : false,
+                animate: out < 0 ? "open" : "closing",
+              };
               return (
-                <article
+                <m.article
                   key={project.title}
                   className="cs-card"
                   data-h={height}
+                  data-reveal=""
                   style={{ "--sp": span } as CSSProperties}
+                  layout
+                  initial={switched ? false : { opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, ease: EASE_OUT }}
                 >
                   {/* Links nowhere until projects get their own pages */}
                   <a
@@ -116,7 +194,7 @@ export function CaseStudies() {
                     href="#top"
                     aria-label={`${project.title}, ${labelOf[project.category]}`}
                   >
-                    <div className="cs-media">
+                    <m.div className="cs-media" data-reveal="" variants={picture} {...blinds}>
                       <Image
                         src={project.image}
                         alt=""
@@ -128,22 +206,22 @@ export function CaseStudies() {
                       <span className="cs-go" aria-hidden="true">
                         <ArrowUpRight />
                       </span>
-                    </div>
-                    <div className="cs-meta">
+                    </m.div>
+                    <m.div className="cs-meta" data-reveal="" variants={caption} {...blinds}>
                       <span className="cs-num">{two(projects.indexOf(project) + 1)}</span>
                       <h2 className="cs-title">{project.title}</h2>
                       <span className="cs-tags">
                         {`${labelOf[project.category]} · ${project.note}`}
                       </span>
-                    </div>
+                    </m.div>
                   </a>
-                </article>
+                </m.article>
               );
             })}
           </div>
           <p className="cs-note">Placeholder projects until your own arrive.</p>
         </div>
-      </section>
-    </>
+      </ProjectTable>
+    </LazyMotion>
   );
 }

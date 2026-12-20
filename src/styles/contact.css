@@ -462,12 +462,6 @@
   flex: 1;
   margin-top: -1px;
   background: #000;
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-}
-.is-opening .ct-blind i {
-  transform: scaleY(1);
-  transform-origin: 50% 100%;
 }
 .is-sent .ct-formtop,
 .is-sent .ct-rows,
@@ -483,8 +477,9 @@
   min-height: 420px;
   justify-content: center;
 }
-.ct-done[hidden] {
-  display: none;
+/* Focused only so screen readers announce it; it isn't a control */
+.ct-done:focus {
+  outline: none;
 }
 .ct-donet {
   margin: 0;
@@ -594,6 +589,10 @@
   }
 }
 @media (max-width: 767px) {
+  /* Smaller than other page titles, so "something" fits on one line */
+  .ct-head .pg-h1 {
+    font-size: 11vw;
+  }
   .ct-form {
     padding: 26px 18px 26px;
     border-radius: 14px;

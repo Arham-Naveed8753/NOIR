@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { PageHead } from "@/components/layout/PageHead";
 import { StudioClock } from "@/components/layout/StudioClock";
+import { Reveal } from "@/components/motion/Reveal";
 import { SocialLink } from "@/components/ui/SocialLink";
 import { site, socials } from "@/content/site";
 import "@/styles/contact.css";
@@ -27,7 +28,7 @@ export default function ContactPage() {
         <div className="n-wrap ct-grid">
           <ContactForm />
           <aside className="ct-side" aria-label="Other ways to reach us">
-            <div className="ct-card">
+            <Reveal className="ct-card">
               <p className="ct-k">Email</p>
               <Link className="ct-v ct-link" href={site.emailHref}>
                 {site.email}
@@ -46,15 +47,15 @@ export default function ContactPage() {
                 <StudioClock />
                 &nbsp;local time
               </p>
-            </div>
-            <div className="ct-card">
+            </Reveal>
+            <Reveal className="ct-card" order={1}>
               <p className="ct-k">Follow</p>
               <div className="ct-soclist">
                 {socials.map((social) => (
                   <SocialLink key={social.label} {...social} />
                 ))}
               </div>
-            </div>
+            </Reveal>
           </aside>
         </div>
       </section>

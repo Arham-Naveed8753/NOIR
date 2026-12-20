@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/layout/PageHead";
-import { serviceId, ServiceReel } from "@/components/services/ServiceReel";
+import { Reveal } from "@/components/motion/Reveal";
+import { EdgeLitCard } from "@/components/services/EdgeLitCard";
+import { ServiceChips } from "@/components/services/ServiceChips";
+import { ServiceReel } from "@/components/services/ServiceReel";
 import { Button } from "@/components/ui/Button";
-import { engagements, services } from "@/content/services";
+import { engagements } from "@/content/services";
 import "@/styles/services.css";
 
 export const metadata: Metadata = {
@@ -19,14 +22,9 @@ export default function ServicesPage() {
         title="What we light."
         highlight="LIGHT."
         after={
-          <nav className="sv-chips" aria-label="Jump to a service">
-            {services.map((service, i) => (
-              <a key={service.name} className="sv-chip" href={`#${serviceId(i)}`}>
-                <span>{`0${i + 1}`}</span>
-                {service.name}
-              </a>
-            ))}
-          </nav>
+          <Reveal as="nav" className="sv-chips" aria-label="Jump to a service">
+            <ServiceChips />
+          </Reveal>
         }
       >
         Six things we do well. Most projects mix two or three; every one starts with the same
@@ -35,7 +33,7 @@ export default function ServicesPage() {
       <ServiceReel />
       <section className="sv-engs" aria-labelledby="sv-et">
         <div className="n-wrap">
-          <div className="pg-sechead">
+          <Reveal className="pg-sechead">
             <h2 className="pg-h2" id="sv-et">
               Ways to work together
             </h2>
@@ -43,30 +41,32 @@ export default function ServicesPage() {
               Pick the shape that fits the problem. We&apos;ll tell you honestly if it&apos;s the
               wrong one.
             </p>
-          </div>
+          </Reveal>
           <div className="sv-enggrid">
-            {engagements.map((engagement) => (
-              <article key={engagement.name} className="sv-eng">
-                <p className="sv-englen">{engagement.length}</p>
-                <h3 className="sv-engname">{engagement.name}</h3>
-                <p className="sv-engdesc">{engagement.text}</p>
-                <ul className="sv-englist">
-                  {engagement.includes.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
+            {engagements.map((engagement, i) => (
+              <Reveal key={engagement.name} order={i}>
+                <EdgeLitCard className="sv-eng">
+                  <p className="sv-englen">{engagement.length}</p>
+                  <h3 className="sv-engname">{engagement.name}</h3>
+                  <p className="sv-engdesc">{engagement.text}</p>
+                  <ul className="sv-englist">
+                    {engagement.includes.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </EdgeLitCard>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
       <section className="pg-cta" aria-label="Start a project">
-        <div className="n-wrap pg-ctain">
+        <Reveal className="n-wrap pg-ctain">
           <h2 className="pg-h2 pg-ctat">Not sure which one you need?</h2>
           <Button variant="primary" href="/contact">
             Tell us the problem
           </Button>
-        </div>
+        </Reveal>
       </section>
     </>
   );

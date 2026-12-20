@@ -1,5 +1,6 @@
-import { Fragment } from "react";
+import { Reveal } from "@/components/motion/Reveal";
 import { brands } from "@/content/about";
+import { RunningBar } from "./RunningBar";
 
 function Star() {
   return (
@@ -11,33 +12,25 @@ function Star() {
   );
 }
 
-function BrandList({ copy }: { copy?: boolean }) {
-  return (
-    <ul className="ab-list" aria-hidden={copy}>
-      {brands.map((brand) => (
-        <Fragment key={brand.name}>
-          <li className="ab-item">
-            <span className="ab-roll">
-              <span className="ab-name">{brand.name}</span>
-              <span className={`ab-logo hw-${brand.lettering}`} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  {brand.mark}
-                </svg>
-                <span>{brand.name}</span>
-              </span>
-            </span>
-          </li>
-          <Star />
-        </Fragment>
-      ))}
-    </ul>
-  );
-}
+const items = brands.map((brand) => ({
+  name: brand.name,
+  content: (
+    <span className="ab-roll">
+      <span className="ab-name">{brand.name}</span>
+      <span className={`ab-logo hw-${brand.lettering}`} aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          {brand.mark}
+        </svg>
+        <span>{brand.name}</span>
+      </span>
+    </span>
+  ),
+}));
 
 export function BrandBar() {
   return (
     <section className="ab-brands" aria-labelledby="ab-bt">
-      <div className="n-wrap ab-brandshead">
+      <Reveal className="n-wrap ab-brandshead">
         <h2 className="ab-h2" id="ab-bt">
           Brands we&apos;ve lit
         </h2>
@@ -45,14 +38,8 @@ export function BrandBar() {
           From one-person shops to labels you&apos;ve heard on the radio. Point at a name, or tap
           it, to see its mark.
         </p>
-      </div>
-      <div className="ab-bar">
-        <div className="ab-track">
-          {/* Two copies, so the bar can loop without a gap */}
-          <BrandList />
-          <BrandList copy />
-        </div>
-      </div>
+      </Reveal>
+      <RunningBar items={items} divider={<Star />} />
       <p className="n-wrap ab-note">
         Placeholder brands and marks until your own clients are added.
       </p>

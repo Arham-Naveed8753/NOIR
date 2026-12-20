@@ -9,7 +9,6 @@ a:hover {
   color: #ff9cc5;
 }
 .n-root {
-  --vh: 810px;
   background: var(--black);
   color: var(--ink);
   font-family: var(--font-sans);

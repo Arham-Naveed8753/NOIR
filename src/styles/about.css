@@ -279,8 +279,6 @@
   }
 }
 
-/* Scroll reveal */
-
 /* Founders */
 .ab-founders {
   padding: 144px 0 24px;
@@ -345,10 +343,6 @@
 .ab-fcard:hover .ab-fmedia img {
   filter: none;
   transform: scale(1.02);
-}
-.ab-fcard .ab-fmedia {
-  clip-path: inset(0 0 0 0 round 10px);
-  transition: clip-path 1.2s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i, 0) * 160ms);
 }
 .ab-fglare {
   position: absolute;
@@ -733,10 +727,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ab-f3d {
-    animation: none;
-  }
-  .ab-fmedia,
   .ab-fmedia img,
   .ab-fpill,
   .ab-bigroll,

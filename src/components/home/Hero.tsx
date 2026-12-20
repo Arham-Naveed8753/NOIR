@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export function Hero() {
   return (
-    <section className="n-hero" aria-label="Opening">
+    <section className="n-hero" data-nav-tone="dark" aria-label="Opening">
       <div className="n-stage">
         <ScenePicture
           wide="/images/hero_wide.webp"

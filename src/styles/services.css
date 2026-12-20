@@ -155,41 +155,45 @@
 .sv-hud {
   display: none;
 }
-/* live: pinned stage, panels side by side */
-[data-live] .sv-reel {
-  padding: 0;
-}
-[data-live] .sv-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-[data-live] .sv-track {
-  flex-direction: row;
-  gap: 0;
-  width: max-content;
-  padding: 0 12vw;
-  will-change: transform;
-}
-[data-live] .sv-panel {
-  width: 76vw;
-  padding: 0 3vw;
-  box-sizing: border-box;
-}
-[data-live] .sv-hud {
-  position: absolute;
-  left: var(--gutter, 40px);
-  right: var(--gutter, 40px);
-  bottom: 36px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 13px;
-  color: #9a9a9a;
+/* Live: pinned stage, panels side by side. The conditions match LIVE_WIDE in lib/gsap.ts */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-height: 1799px) and (min-width: 1024px) {
+  :root .sv-reel {
+    padding: 0;
+    height: calc(var(--panels) * 70vh + 60vh);
+  }
+  :root .sv-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    /* clip, not hidden: a link to a service must not scroll the stage itself sideways */
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  :root .sv-track {
+    flex-direction: row;
+    gap: 0;
+    width: max-content;
+    padding: 0 12vw;
+    will-change: transform;
+  }
+  :root .sv-panel {
+    width: 76vw;
+    padding: 0 3vw;
+    box-sizing: border-box;
+  }
+  :root .sv-hud {
+    position: absolute;
+    left: var(--gutter, 40px);
+    right: var(--gutter, 40px);
+    bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+    color: #9a9a9a;
+  }
 }
 .sv-count {
   display: inline-flex;
@@ -209,6 +213,10 @@
 .sv-digits span {
   display: block;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sv-digits i {
+  display: block;
+  font-style: normal;
 }
 .sv-segs {
   flex: 1;
@@ -244,6 +252,7 @@
 }
 .sv-eng {
   position: relative;
+  height: 100%;
   padding: 32px 28px 30px;
   border-radius: 14px;
   background: #0b0b0b;
