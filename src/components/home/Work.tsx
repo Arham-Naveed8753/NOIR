@@ -6,6 +6,7 @@ import { MaskedWords } from "@/components/motion/MaskedWords";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { featured, type FeaturedProject } from "@/content/home";
+import { projectHref } from "@/content/projects";
 import { clamp01, GLIDE, gsap, LIVE, smoothstep, useGSAP } from "@/lib/gsap";
 
 /** Place in a caption's entrance order. */
@@ -68,7 +69,7 @@ function ProjectScene({ project, number }: { project: FeaturedProject; number: n
         <div className="n-capfade" style={order(after + 1)}>
           <Button
             variant="light"
-            href="/case-studies"
+            href={projectHref(project.slug)}
             aria-label={`Open case study: ${project.title}`}
           >
             Open case study

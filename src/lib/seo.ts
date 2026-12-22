@@ -14,10 +14,12 @@ interface PageInfo {
   title?: string;
   description: string;
   path: string;
+  /** The sharing image, if not the studio's own. */
+  image?: { url: string; alt: string };
 }
 
 /** Title, description, canonical address and sharing preview for a page. */
-export function pageMetadata({ title, description, path }: PageInfo): Metadata {
+export function pageMetadata({ title, description, path, image }: PageInfo): Metadata {
   return {
     title: title ?? { absolute: site.title },
     description,
@@ -30,7 +32,7 @@ export function pageMetadata({ title, description, path }: PageInfo): Metadata {
       description,
       url: path,
       images: [
-        {
+        image ?? {
           url: "/og.jpg",
           width: 1200,
           height: 630,

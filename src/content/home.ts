@@ -1,4 +1,6 @@
 export interface FeaturedProject {
+  /** Its case study page: /work/[slug]. */
+  slug: string;
   title: string;
   kind: string;
   credit: string;
@@ -11,6 +13,7 @@ export interface FeaturedProject {
 /** The four projects shown full screen on the home page. Placeholders. */
 export const featured: readonly FeaturedProject[] = [
   {
+    slug: "after-hours",
     title: "After hours",
     kind: "Identity and packaging",
     credit: "Identity and packaging for [Client], [Year]",
@@ -19,6 +22,7 @@ export const featured: readonly FeaturedProject[] = [
     focus: "50% 40%",
   },
   {
+    slug: "side-b",
     title: "Side B",
     kind: "Campaign and cover art",
     credit: "Campaign and cover art for [Client], [Year]",
@@ -26,6 +30,7 @@ export const featured: readonly FeaturedProject[] = [
     alt: "A record turning under bars of white light, with a neon label",
   },
   {
+    slug: "five-floors-down",
     title: "Five floors down",
     kind: "Website",
     credit: "Website for [Client], [Year]",
@@ -33,6 +38,7 @@ export const featured: readonly FeaturedProject[] = [
     alt: "A spiral staircase seen from above, falling away to a neon floor",
   },
   {
+    slug: "the-empty-chair",
     title: "The empty chair",
     kind: "Short film",
     credit: "Short film for [Client], [Year]",

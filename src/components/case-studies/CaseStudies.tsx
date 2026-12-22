@@ -3,10 +3,11 @@
 import { domMax, LazyMotion, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import Image from "next/image";
+import Link from "next/link";
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { categories, type CategoryId, projects } from "@/content/projects";
+import { categories, type CategoryId, projectHref, projects } from "@/content/projects";
 import { EASE_OUT } from "@/lib/motion";
 import { caption, CLOSING, picture } from "./motion";
 import { ProjectTable } from "./ProjectTable";
@@ -188,8 +189,7 @@ export function CaseStudies() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.9, ease: EASE_OUT }}
                 >
-                  {/* Links nowhere until projects get their own pages */}
-                  <a className="cs-link" href="#top">
+                  <Link className="cs-link" href={projectHref(project.slug)}>
                     <m.div className="cs-media" data-reveal="" variants={picture} {...blinds}>
                       <Image
                         src={project.image}
@@ -212,7 +212,7 @@ export function CaseStudies() {
                         {`${labelOf[project.category]} · ${project.note}`}
                       </span>
                     </m.div>
-                  </a>
+                  </Link>
                 </m.article>
               );
             })}
