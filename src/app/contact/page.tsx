@@ -46,7 +46,7 @@ export default function ContactPage() {
               <p className="ct-v ct-now">
                 <i className="ct-pulse" aria-hidden="true" />
                 <StudioClock />
-                &nbsp;local time
+                &nbsp; Pakistan Time
               </p>
             </Reveal>
             <Reveal className="ct-card" order={1}>

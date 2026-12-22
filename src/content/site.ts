@@ -11,10 +11,10 @@ export const site = {
   title: "NOIR® | Creative studio",
   description:
     "NOIR® is a creative studio. We find the one idea worth seeing, and light it properly.",
-  email: "[hello@yourdomain]",
+  email: "arhamnaveed8753@gmail.com",
   /** Where email links go. Change to "mailto:..." once the address is real. */
   emailHref: "/contact",
-  phone: "[+00 000 000 0000]",
+  phone: "+923220455051",
   address: ["[Street address]", "[City, Country]"],
   /** IANA time zone for the studio clock. */
   timeZone: "Asia/Karachi",
@@ -29,10 +29,10 @@ export const pages: readonly SiteLink[] = [
 ];
 
 export const socials: readonly SiteLink[] = [
-  { label: "Instagram", href: "#top" },
-  { label: "LinkedIn", href: "#top" },
+  { label: "Instagram", href: "https://www.instagram.com/arham_builds?evlk=NThxenRhc2c5bXRp" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/arham-naveed-344415368/" },
   { label: "Behance", href: "#top" },
-  { label: "Vimeo", href: "#top" },
+ 
 ];
 
 export const legal: readonly SiteLink[] = [

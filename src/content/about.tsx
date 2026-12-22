@@ -11,13 +11,13 @@ export const numbers = [
 /** Placeholder founders, bios, images and links. */
 export const founders = [
   {
-    name: "Ayla Noor",
+    name: "Arham Naveed",
     role: "Co-founder, creative director",
     bio: "Ran the lights for a theatre before she ran a studio. Decides what gets lit.",
     image: "/images/initial1.webp",
     links: [
-      { label: "Instagram", href: "#top" },
-      { label: "Behance", href: "#top" },
+      { label: "Instagram", href: "https://www.instagram.com/arham_builds?evlk=NThxenRhc2c5bXRp" },
+      { label: "Behance", href: "https://www.instagram.com/arham_builds?evlk=NThxenRhc2c5bXRp" },
     ],
   },
   {
@@ -26,8 +26,8 @@ export const founders = [
     bio: "Type nerd, recovering art director. Decides what gets left in the dark.",
     image: "/images/initial2.webp",
     links: [
-      { label: "Instagram", href: "#top" },
-      { label: "Behance", href: "#top" },
+      { label: "Instagram", href: "https://www.instagram.com/arham_builds?evlk=NThxenRhc2c5bXRp" },
+      { label: "Behance", href: "https://www.instagram.com/arham_builds?evlk=NThxenRhc2c5bXRp" },
     ],
   },
 ] as const;
